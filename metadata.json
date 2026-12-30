@@ -1,0 +1,6 @@
+{
+  "name": "The Cake Delight — New Year Card",
+  "description": "An animated Happy New Year 2027 greeting card from The Cake Delight — Happiness with Every bite, featuring editable name and message, shareable links, and romantic Hindi New Year melodies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

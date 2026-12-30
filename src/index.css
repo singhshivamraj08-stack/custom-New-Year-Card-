@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-velvet: #141016;
+  --color-velvet-soft: #1e1721;
+  --color-velvet-line: rgba(212, 168, 83, 0.2);
+  --color-champagne: #d4a853;
+  --color-champagne-light: #e7c67f;
+  --color-ivory: #fbf6ee;
+  --color-espresso: #241a18;
+  --color-blush: #c87d7b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #141016;
+    color: #f6efe4;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(120, 62, 68, 0.26) 0%, transparent 65%),
+      radial-gradient(ellipse 65% 50% at 85% 40%, rgba(212, 168, 83, 0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 60% at 15% 80%, rgba(92, 42, 54, 0.22) 0%, transparent 65%),
+      #141016;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4a853;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Fine archival cotton texture for paper cards */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(36, 26, 24, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(212, 168, 83, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* 3D Envelope & Card Motion */
+.envelope-perspective {
+  perspective: 1600px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.envelope-flap-open {
+  transform: rotateX(178deg);
+}
+
+.envelope-body-exit {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.card-reveal {
+  animation: cardRiseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.card-inner-fade {
+  animation: gentleFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.lyric-fade {
+  animation: lyricCrossfade 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.eq-bar-paused {
+  animation: none;
+  transform: scaleY(0.28);
+}
+
+.seal-idle {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+.seal-idle:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  filter: drop-shadow(0 0 18px rgba(212, 168, 83, 0.55));
+}
+
+.seal-idle:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+@keyframes cardRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lyricCrossfade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eqBounce {
+  0% {
+    transform: scaleY(0.25);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Scrollbar subtlety */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141016;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 83, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-flap,
+  .envelope-body-exit,
+  .card-reveal,
+  .card-inner-fade,
+  .lyric-fade,
+  .eq-bar {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #241a18 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d4a853 !important;
+    break-inside: avoid;
+  }
+}
